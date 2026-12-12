@@ -1,0 +1,21 @@
+{
+  "appId": "tj.tajapp.app",
+  "appName": "TAJ APP",
+  "webDir": "www",
+  "backgroundColor": "#0B1B3A",
+  "server": { "androidScheme": "https" },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#0B1B3A",
+      "androidScaleType": "CENTER_INSIDE",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0B1B3A",
+      "overlaysWebView": false
+    }
+  }
+}

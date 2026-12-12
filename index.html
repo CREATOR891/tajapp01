@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1B3A">
+<meta name="format-detection" content="telephone=no">
+<title>TAJ APP — Главная (макет, Стадия 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7FB;--surface:#fff;--text:#0B1B3A;--muted:#5B6B86;--border:#E2E8F2;--primary:#1D4ED8;--icon-bg:#E6EEFF}
+[data-theme="dark"]{--bg:#08122A;--surface:#0F1D3D;--text:#EAF0FF;--muted:#9AA9C7;--border:#1E2E55;--primary:#7DA6FF;--icon-bg:#172B5C}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#dfe6f2;font-family:Inter,system-ui,sans-serif}
+[data-theme="dark"] body,body[data-theme="dark"]{background:#030a1a}
+.phone{width:100%;max-width:420px;height:100vh;max-height:880px;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--text);position:relative}
+@media(min-width:460px){.phone{border-radius:32px;box-shadow:0 20px 60px rgba(11,27,58,.25)}}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+svg{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 8px;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.5px}
+.brand i{width:36px;height:36px;border-radius:12px;background:#1D4ED8;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px}
+.brand b{color:var(--primary)}
+.tools{display:flex;gap:4px}
+.sq{min-width:44px;height:44px;border-radius:14px;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+main>*{flex-shrink:0}
+main{flex:1;overflow-y:auto;padding:0 16px 16px;display:flex;flex-direction:column;gap:16px}
+.loc{display:flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;font-size:14px;font-weight:600;padding:0;align-self:flex-start}
+.search{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:16px;background:var(--surface);border:1px solid var(--border)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:var(--text)}
+.banner{position:relative;overflow:hidden;border-radius:24px;background:#0B1B3A;color:#fff;padding:20px;display:flex;flex-direction:column;gap:14px}
+.banner .c1{position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:#1D4ED8;opacity:.7}
+.banner .c2{position:absolute;right:40px;bottom:-50px;width:90px;height:90px;border-radius:50%;background:#22D3EE;opacity:.35}
+.banner>*:not(.c1):not(.c2){position:relative}
+.tag{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#7DD3FC}
+.banner h2{margin:6px 0 0;font-size:20px;line-height:1.2;max-width:230px}
+.cta{align-self:flex-start;min-height:44px;padding:0 18px;border:0;border-radius:14px;background:#22D3EE;color:#0B1B3A;font-weight:700;font-size:14px}
+h3{margin:0;font-size:17px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.muted{color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.svc{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:12px;min-height:96px;border-radius:18px;border:1px solid var(--border);background:var(--surface);text-align:left;font-size:12px;font-weight:700;line-height:1.2;transition:transform .15s}
+.svc:hover{transform:translateY(-2px)}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--icon-bg);display:flex;align-items:center;justify-content:center}
+.ico svg{stroke:var(--primary)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.ph{width:100%;aspect-ratio:4/3;border-radius:16px;background:var(--icon-bg);color:var(--muted);font-size:12px;display:flex;align-items:center;justify-content:center}
+.place b{display:block;font-size:14px;margin:8px 0 2px}
+.place span{font-size:12px;color:var(--muted)}
+.empty{margin-top:12px;padding:20px;border-radius:18px;border:1px dashed var(--border);background:var(--surface)}
+.empty b{display:block;font-size:14px;margin-bottom:4px}
+.empty span{font-size:13px;color:var(--muted);line-height:1.4}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--border);background:var(--surface);padding:6px 4px 10px}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;border:0;background:none;color:var(--muted);font-size:11px;font-weight:600}
+nav button svg{stroke:currentColor}
+nav button[aria-current="page"]{color:var(--primary)}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;padding:12px 14px;border-radius:14px;background:#0B1B3A;color:#fff;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+
+.ob{position:absolute;inset:0;z-index:5;background:#0B1B3A;color:#fff;overflow:hidden;transition:opacity .5s,transform .5s}
+.ob.off{opacity:0;transform:scale(1.04);pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);animation:float 9s ease-in-out infinite}
+.o1{width:260px;height:260px;right:-80px;top:-70px;background:#1D4ED8;opacity:.65}
+.o2{width:180px;height:180px;left:-60px;bottom:140px;background:#22D3EE;opacity:.28;animation-delay:-3s}
+.o3{width:120px;height:120px;right:30px;bottom:-30px;background:#3B82F6;opacity:.4;animation-delay:-6s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-18px,22px) scale(1.08)}}
+.track{position:absolute;inset:0;display:flex;width:calc(var(--n,7)*100%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.pane{width:calc(100%/var(--n,7));overflow-y:auto;height:100%;padding:56px 24px 28px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.logo{position:relative;width:76px;height:76px;border-radius:24px;background:#1D4ED8;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+.logo::before,.logo::after{content:"";position:absolute;inset:-10px;border-radius:30px;border:2px solid #22D3EE;opacity:0;animation:ring 2.8s ease-out infinite}
+.logo::after{animation-delay:1.4s}
+@keyframes ring{0%{transform:scale(.85);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+@keyframes pop{from{transform:scale(.3) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.up{opacity:0;transform:translateY(18px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0)*1s)}
+@keyframes up{to{opacity:1;transform:none}}
+.pane h1{margin:28px 0 10px;font-size:32px;line-height:1.15;font-weight:800}
+.pane h1 em{font-style:normal;background:linear-gradient(90deg,#fff,#7DD3FC,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.5s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.pane p{margin:0;font-size:15px;line-height:1.5;color:#B7C5E2;max-width:290px}
+.langs{display:flex;gap:8px;margin-bottom:14px}
+.langs button{flex:1;min-height:48px;border-radius:14px;border:1px solid #2A3E6B;background:rgba(255,255,255,.04);color:#fff;font-weight:700;font-size:14px;transition:.2s}
+.langs button:hover{border-color:#22D3EE}
+.langs button[aria-pressed="true"]{background:#fff;color:#0B1B3A;border-color:#fff;transform:translateY(-2px)}
+.start{position:relative;overflow:hidden;width:100%;min-height:54px;border:0;border-radius:16px;background:#22D3EE;color:#0B1B3A;font-weight:800;font-size:16px;transition:transform .15s}
+.start:active{transform:scale(.97)}
+.start::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:sweep 3s ease-in-out infinite}
+@keyframes sweep{0%{left:-60%}60%,100%{left:130%}}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.opt{opacity:0;transform:translateY(18px);display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:104px;padding:14px;border-radius:20px;border:1px solid #2A3E6B;background:rgba(255,255,255,.06);color:#fff;text-align:left;font-weight:700;font-size:14px;backdrop-filter:blur(6px);transition:border-color .2s,background .2s}
+.opt:hover{border-color:#22D3EE;background:rgba(34,211,238,.12)}
+.opt:active{transform:scale(.96)!important}
+.opt .ico{background:rgba(255,255,255,.1)}
+.opt .ico svg{stroke:#7DD3FC}
+.skip{align-self:center;min-height:44px;border:0;background:none;color:#B7C5E2;font-size:14px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.orb,.logo::before,.logo::after,.start::after,.pane h1 em{animation:none}.up,.pane.on .opt,.pane.on .ans{animation-duration:.01s;animation-delay:0s}.track{transition:none}}
+
+.desc{display:block;font-size:11px;font-weight:500;line-height:1.3;color:var(--muted);margin-top:2px}
+.opt .desc{color:#B7C5E2;font-size:12px}
+.steps{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#B7C5E2;margin-bottom:18px}
+.steps i{width:28px;height:4px;border-radius:2px;background:#2A3E6B;transition:.3s}
+.steps i.on{background:#22D3EE;width:44px}
+.back{min-height:44px;border:0;background:none;color:#fff;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:0;margin-bottom:6px}
+.hint{margin:0 0 8px;font-size:13px;color:var(--muted)}
+
+.burger{width:44px;height:44px;border-radius:14px;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;flex:none}
+.burger svg{stroke:var(--text)}
+.left{display:flex;align-items:center;gap:10px}
+.scrim{position:absolute;inset:0;z-index:3;background:rgba(3,10,26,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer{position:absolute;top:0;bottom:0;left:0;z-index:4;width:84%;max-width:330px;background:var(--surface);color:var(--text);transform:translateX(-102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:8px 0 40px rgba(0,0,0,.25);visibility:hidden}
+.phone.menu .scrim{opacity:1;pointer-events:auto}
+.phone.menu .drawer{transform:none;visibility:visible}
+.dh{background:#0B1B3A;color:#fff;padding:28px 20px 20px;position:relative;overflow:hidden}
+.dh::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:#1D4ED8;opacity:.7}
+.dh>*{position:relative;z-index:1}
+.dh .av{width:52px;height:52px;border-radius:50%;background:#22D3EE;color:#0B1B3A;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;margin-bottom:10px}
+.dh b{display:block;font-size:16px}.dh span{font-size:13px;color:#B7C5E2}
+.dclose{position:absolute!important;right:10px;top:10px;z-index:2;width:44px;height:44px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center}
+.dl{flex:1;overflow-y:auto;padding:8px 10px 16px}
+.dsec{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);padding:14px 10px 6px}
+.di{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 10px;border:0;border-radius:14px;background:none;text-align:left;font-size:14px;font-weight:700;color:var(--text);transition:background .15s}
+.di:hover{background:var(--icon-bg)}
+.di .ico{width:38px;height:38px;flex:none}
+.di .desc{margin-top:1px}
+.phone.menu .di{animation:up .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.12s + var(--i,0)*.04s)}
+.new{margin-left:auto;font-size:10px;font-weight:800;padding:3px 8px;border-radius:20px;background:#22D3EE;color:#0B1B3A}
+
+.grid3 .svc:last-child,.pick .opt:last-child{grid-column:1/-1;flex-direction:row;align-items:center;min-height:72px}
+.pick .opt:last-child{min-height:72px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--icon-bg);margin-top:12px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:12px;background:transparent;font-size:14px;font-weight:700;color:var(--muted);transition:.2s}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--primary);box-shadow:0 1px 4px rgba(11,27,58,.12)}
+
+.pane.on .opt,.pane.on .ans{animation:up .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.25s + var(--i,0)*.07s)}
+.opt{position:relative}
+.opt.sel,.ans.sel{border-color:#22D3EE;background:rgba(34,211,238,.16)}
+.chk{position:absolute;right:12px;top:12px;width:24px;height:24px;border-radius:50%;border:2px solid #2A3E6B;display:flex;align-items:center;justify-content:center;transition:.2s}
+.chk svg{stroke:#0B1B3A;opacity:0;transform:scale(.4);transition:.2s}
+.sel>.chk{background:#22D3EE;border-color:#22D3EE}
+.sel>.chk svg{opacity:1;transform:none}
+.ans-list{display:flex;flex-direction:column;gap:10px;margin:20px 0}
+.ans{opacity:0;transform:translateY(18px);position:relative;display:flex;align-items:center;min-height:60px;padding:14px 52px 14px 16px;border-radius:18px;border:1px solid #2A3E6B;background:rgba(255,255,255,.06);color:#fff;text-align:left;font-weight:700;font-size:15px;backdrop-filter:blur(6px);transition:border-color .2s,background .2s}
+.ans .chk{top:50%;margin-top:-12px}
+.ans:hover{border-color:#22D3EE}
+.ans:active{transform:scale(.97)!important}
+.prog{position:absolute;left:24px;right:24px;top:24px;height:4px;border-radius:2px;background:#2A3E6B;z-index:2;opacity:0;transition:opacity .4s}
+.prog.vis{opacity:1}
+.prog i{display:block;height:100%;width:0;border-radius:2px;background:#22D3EE;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.qn{font-size:13px;font-weight:700;color:#7DD3FC;letter-spacing:.4px}
+.pane .bot{display:flex;flex-direction:column;gap:2px}
+.pane .bot .skip{align-self:center}
+.field{display:flex;align-items:center;gap:0;margin-top:22px;height:58px;border-radius:18px;border:1px solid #2A3E6B;background:rgba(255,255,255,.06);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.field:focus-within{border-color:#22D3EE;box-shadow:0 0 0 4px rgba(34,211,238,.18)}
+.field .cc{padding:0 14px;height:100%;display:flex;align-items:center;font-weight:700;border-right:1px solid #2A3E6B;background:rgba(255,255,255,.05)}
+.field input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:17px;font-weight:600;letter-spacing:.5px;padding:0 14px}
+.field input::placeholder{color:#7F90B3;font-weight:500}
+.err{min-height:20px;margin-top:8px;font-size:13px;color:#FCA5A5}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0;color:#7F90B3;font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#2A3E6B}
+.ghost{width:100%;min-height:52px;margin-bottom:10px;border-radius:16px;border:1px solid #2A3E6B;background:rgba(255,255,255,.05);color:#fff;font-weight:700;font-size:15px;transition:.2s}
+.ghost:hover{border-color:#22D3EE;background:rgba(34,211,238,.1)}
+.note{font-size:12px!important;color:#7F90B3!important;margin-top:8px!important}
+.toast{z-index:9}
+.logo{margin:12px 0 14px 12px}
+.logo{background:none!important}
+
+html,body{height:100%;overscroll-behavior:none}
+*{-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+html{-webkit-text-size-adjust:100%}
+@media (max-width:459px){.phone{height:100vh;height:100dvh;max-height:none;max-width:none}}
+nav{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.pane{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="ob" id="ob">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="prog" id="prog"><i></i></div>
+    <div class="track" id="track">
+      <section class="pane on" aria-labelledby="wt">
+        <div>
+          <div class="logo"><img src="icon.png" alt="TAJ APP" width="76" height="76" style="display:block;width:100%;height:100%;border-radius:24px"></div>
+          <h1 id="wt" class="up" style="--d:.3"><span id="wTitle">Добро пожаловать в</span> <em>TAJ APP</em></h1>
+          <p class="up" style="--d:.5" id="wSub">Такси, еда, доставка, маркет и услуги — всё в одном приложении.</p>
+        </div>
+        <div class="up" style="--d:.8">
+          <div class="langs" role="group" aria-label="Язык">
+            <button aria-pressed="false" data-l="TJ">Тоҷикӣ</button>
+            <button aria-pressed="true" data-l="RU">Русский</button>
+            <button aria-pressed="false" data-l="EN">English</button>
+          </div>
+          <button class="start" id="next">Продолжить</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <header>
+    <div class="left"><button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand"><span>TAJ<b> APP</b></span></div></div>
+    <div class="tools">
+      <button class="sq" id="lang" aria-label="Язык">RU</button>
+      <button class="sq" id="theme" aria-label="Переключить тему">
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="sq" aria-label="Уведомления">
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <button class="loc">
+      <svg width="18" height="18" viewBox="0 0 24 24" stroke="var(--primary)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+      <span>Душанбе</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" stroke="var(--muted)"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" stroke="var(--muted)"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg>
+      <input type="search" id="q" placeholder="Поиск услуг, мест и товаров" aria-label="Поиск">
+    </label>
+
+    <section class="banner">
+      <div class="c1"></div><div class="c2"></div>
+      <div><span class="tag">Демо-баннер</span><h2>Всё нужное — в одном приложении</h2></div>
+      <button class="cta" data-toast="Каталог сервисов появится на следующих стадиях">Открыть сервисы</button>
+    </section>
+
+    <section>
+      <h3 id="hSvc">Сервисы</h3>
+      <p class="hint" id="hHint" style="margin:4px 0 0">Нажмите на нужный сервис</p>
+      <div class="grid3" id="services"></div>
+    </section>
+
+    <section>
+      <div class="row"><h3 id="hShops">Магазины и ТЦ</h3><span class="muted" style="font-size:12px" id="hDemo2">Демо-данные</span></div>
+      <div class="seg" role="tablist"><button role="tab" aria-selected="true" id="tShops">Магазины</button><button role="tab" aria-selected="false" id="tMalls">Торговые центры</button></div>
+      <div class="grid2" id="shopList"></div>
+    </section>
+
+    <section>
+      <div class="row"><h3>Рекомендуем</h3><span class="muted" style="font-size:12px">Демо-данные</span></div>
+      <div class="grid2">
+        <div class="place"><div class="ph">Фото заведения</div><b>[Название заведения]</b><span>[Категория] · [Рейтинг]</span></div>
+        <div class="place"><div class="ph">Фото заведения</div><b>[Название заведения]</b><span>[Категория] · [Рейтинг]</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Недавние заказы</h3>
+      <div class="empty"><b>Заказов пока нет</b><span>Здесь появятся ваши поездки, доставки и покупки.</span></div>
+    </section>
+  </main>
+
+  <nav aria-label="Основная навигация" id="tabs"></nav>
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="Меню" aria-hidden="true">
+    <div class="dh">
+      <button class="dclose" id="dclose" aria-label="Закрыть меню"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="av">Г</div><b id="dName">Гость</b><span id="dSub">Войдите, чтобы делать заказы</span>
+    </div>
+    <div class="dl">
+      <div class="dsec" id="dS1">Все сервисы</div>
+      <div id="dSvc"></div>
+      <div class="dsec" id="dS2">Для бизнеса</div>
+      <button class="di" data-toast="Стать продавцом: регистрация — следующая стадия" style="--i:7"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="M3 9l1-5h16l1 5M3 9v11h18V9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-6h6v6"/></svg></span><span><span id="dSell">Стать продавцом</span><span class="desc" id="dSellD">Открыть магазин в TAJ MARKET</span></span></button>
+      <button class="di" data-toast="Подать объявление: форма — следующая стадия" style="--i:8"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><span id="dAd">Подать объявление</span><span class="desc" id="dAdD">Продать вещь или предложить услугу</span></span></button>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+const svc=[
+ ['TAJ TAXI','M3 13l2-6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1l2 6v5h-3v-2H6v2H3zM7 13h.01M17 13h.01'],
+ ['BomazaXrak','M4 3v7a2 2 0 0 0 2 2 2 2 0 0 0 2-2V3M6 3v18M18 3c-2 2-3 5-3 8h3v10'],
+ ['TAJ DELIVERY','M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8'],
+ ['TAJ MARKET','M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0'],
+ ['TAJ SERVICES','M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-.5-.5-2.2z'],
+ ['TAJ FIT','M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11'],
+ ['TAJ SHOPS','M3 9l1-5h16l1 5M3 9v11h18V9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-6h6v6']
+];
+const tabs=[
+ ['Главная','M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10'],
+ ['Карта','M1 6v16l7-4 8 4 7-4V2l-7 4-8-4zM8 2v16M16 6v16'],
+ ['Заказы','M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 3h6v4H9z'],
+ ['Сообщения','M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
+ ['Профиль','M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']
+];
+const icon=d=>`<svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+const toast=document.getElementById('toast');let tt;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}
+const nav=document.getElementById('tabs');
+nav.innerHTML=tabs.map(([l,d],i)=>`<button ${i===0?'aria-current="page"':''}>${icon(d)}<span>${l}</span></button>`).join('');
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;nav.querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');if(b!==nav.firstChild)say(b.textContent+': экран будет на следующих стадиях')});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-toast]');if(t)say(t.dataset.toast)});
+document.getElementById('theme').onclick=()=>{const r=document.documentElement;const d=r.dataset.theme==='dark';r.dataset.theme=d?'':'dark';document.body.dataset.theme=d?'':'dark'};
+const langs=['RU','TJ','EN'];let li=0;
+document.getElementById('lang').onclick=function(){setLang(langs[(li+1)%3])};
+if(matchMedia('(prefers-color-scheme: dark)').matches)document.getElementById('theme').click();
+
+
+
+const D={RU:['Вызвать машину','Рестораны и еда','Курьер и посылки','Купить и продать','Мастера и репетиторы','Залы и тренеры','Магазины и торговые центры'],
+TJ:['Даъвати мошин','Ресторанҳо ва ғизо','Курьер ва посылкаҳо','Харид ва фурӯш','Усто ва мураббиён','Толорҳои варзишӣ ва мураббиён','Мағозаҳо ва марказҳои савдо'],
+EN:['Call a car','Restaurants & food','Couriers & parcels','Buy & sell','Local professionals','Gyms & trainers','Stores & shopping malls']};
+const X={RU:['Сервисы','Нажмите на нужный сервис','Назад'],TJ:['Хизматҳо','Хизмати лозимаро пахш кунед','Бозгашт'],EN:['Services','Tap the service you need','Back']};
+function renderSvc(l){
+  document.getElementById('services').innerHTML=svc.map(([n,d],i)=>`<button class="svc" data-toast="${n}: экран сервиса — следующая стадия"><span class="ico">${icon(d)}</span><span>${n}<span class="desc">${D[l][i]}</span></span></button>`).join('');
+  document.getElementById('hSvc').textContent=X[l][0];document.getElementById('hHint').textContent=X[l][1];
+}
+renderSvc('RU');
+
+const M={RU:['Все сервисы','Для бизнеса','Стать продавцом','Открыть магазин в TAJ MARKET','Подать объявление','Продать вещь или предложить услугу','Гость','Войдите, чтобы делать заказы'],
+TJ:['Ҳамаи хизматҳо','Барои тиҷорат','Фурӯшанда шудан','Кушодани мағоза дар TAJ MARKET','Эълон гузоштан','Фурӯхтани чиз ё пешниҳоди хизмат','Меҳмон','Барои фармоиш ворид шавед'],
+EN:['All services','For business','Become a seller','Open a shop in TAJ MARKET','Post a listing','Sell an item or offer a service','Guest','Sign in to place orders']};
+const ph=document.querySelector('.phone'),bg=document.getElementById('burger');
+function renderMenu(l){
+  document.getElementById('dSvc').innerHTML=svc.map(([n,d],i)=>`<button class="di" style="--i:${i}" data-toast="${n}: экран сервиса — следующая стадия"><span class="ico">${icon(d)}</span><span>${n}<span class="desc">${D[l][i]}</span></span></button>`).join('');
+  const m=M[l];['dS1','dS2','dSell','dSellD','dAd','dAdD','dName','dSub'].forEach((id,i)=>document.getElementById(id).textContent=m[[0,1,2,3,4,5,6,7][i]]);
+}
+function menu(o){ph.classList.toggle('menu',o);bg.setAttribute('aria-expanded',o);document.getElementById('drawer').setAttribute('aria-hidden',!o);if(o)document.getElementById('dclose').focus();else bg.focus()}
+bg.onclick=()=>menu(true);
+document.getElementById('scrim').onclick=()=>menu(false);
+document.getElementById('dclose').onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ph.classList.contains('menu'))menu(false)});
+document.getElementById('drawer').addEventListener('click',e=>{if(e.target.closest('.di'))menu(false)});
+renderMenu('RU');
+
+const SH={RU:['Магазины и ТЦ','Магазины','Торговые центры','[Название магазина]','[Название ТЦ]','Фото магазина','Фото ТЦ','[Категория] · [Адрес]','Демо-данные'],
+TJ:['Мағозаҳо ва марказҳо','Мағозаҳо','Марказҳои савдо','[Номи мағоза]','[Номи маркази савдо]','Акси мағоза','Акси марказ','[Категория] · [Суроға]','Маълумоти намоишӣ'],
+EN:['Stores & malls','Stores','Shopping malls','[Store name]','[Mall name]','Store photo','Mall photo','[Category] · [Address]','Demo data']};
+let shopTab=0,shopLang='RU';
+function renderShops(){
+  const t=SH[shopLang];
+  document.getElementById('hShops').textContent=t[0];document.getElementById('hDemo2').textContent=t[8];
+  document.getElementById('tShops').textContent=t[1];document.getElementById('tMalls').textContent=t[2];
+  document.getElementById('tShops').setAttribute('aria-selected',shopTab===0);document.getElementById('tMalls').setAttribute('aria-selected',shopTab===1);
+  const card=`<div class="place"><div class="ph">${t[shopTab?6:5]}</div><b>${t[shopTab?4:3]}</b><span>${t[7]}</span></div>`;
+  document.getElementById('shopList').innerHTML=card+card;
+}
+document.getElementById('tShops').onclick=()=>{shopTab=0;renderShops()};
+document.getElementById('tMalls').onclick=()=>{shopTab=1;renderShops()};
+renderShops();
+
+/* ===== Onboarding: welcome -> login -> 5 questions ===== */
+const OB={
+RU:{w:['Добро пожаловать в','Такси, еда, доставка, маркет и услуги — всё в одном приложении.','Продолжить'],
+ login:{t:'Вход',s:'Введите номер телефона — мы отправим код.',ph:'Номер телефона',get:'Получить код',email:'Войти по e-mail',guest:'Продолжить как гость',note:'Вход заработает после подключения сервера (Стадия 2).',err:'Введите 9 цифр номера',or:'или'},
+ qn:['Вопрос ',' из 5'],next:'Далее',done:'Готово',skip:'Пропустить',back:'Назад',
+ q:[{t:'Что вам нужно чаще всего?',s:'Можно выбрать несколько.'},
+    {t:'Какую кухню любите?',s:'Подберём заведения BomazaXrak.',o:['Национальная таджикская','Фастфуд','Кофе и десерты','Выпечка','Всё подряд']},
+    {t:'Какой класс такси?',s:'Будем предлагать его по умолчанию.',o:['Эконом — выгодно','Комфорт — удобно','Бизнес — премиум']},
+    {t:'Уведомления',s:'О чём вам сообщать?',o:['Заказы и акции','Только о заказах','Не нужно']},
+    {t:'Кто вы в TAJ APP?',s:'Это можно изменить позже.',o:['Просто пользуюсь','Хочу стать водителем','Хочу продавать','Открыть своё заведение']}]},
+TJ:{w:['Хуш омадед ба','Таксӣ, ғизо, расонидан, бозор ва хизматҳо — ҳама дар як барнома.','Идома додан'],
+ login:{t:'Ворид шудан',s:'Рақами телефонро ворид кунед — мо рамз мефиристем.',ph:'Рақами телефон',get:'Гирифтани рамз',email:'Ворид шудан тавассути e-mail',guest:'Ҳамчун меҳмон идома додан',note:'Вуруд баъди пайваст кардани сервер кор мекунад (Марҳилаи 2).',err:'9 рақами телефонро ворид кунед',or:'ё'},
+ qn:['Савол ',' аз 5'],next:'Минбаъд',done:'Тайёр',skip:'Гузаштан',back:'Бозгашт',
+ q:[{t:'Бештар ба чӣ ниёз доред?',s:'Якчандро интихоб кардан мумкин аст.'},
+    {t:'Кадом ошхонаро дӯст медоред?',s:'Ҷойҳои BomazaXrak-ро интихоб мекунем.',o:['Таомҳои миллии тоҷикӣ','Фастфуд','Қаҳва ва шириниҳо','Хӯроки хамирӣ','Ҳама чиз']},
+    {t:'Кадом синфи таксӣ?',s:'Ба таври пешфарз пешниҳод мекунем.',o:['Эконом — камхарҷ','Комфорт — бароҳат','Бизнес — премиум']},
+    {t:'Огоҳиномаҳо',s:'Дар бораи чӣ хабар диҳем?',o:['Фармоишҳо ва тахфифҳо','Танҳо дар бораи фармоишҳо','Лозим нест']},
+    {t:'Шумо дар TAJ APP кистед?',s:'Баъдтар тағйир додан мумкин аст.',o:['Танҳо истифода мебарам','Мехоҳам ронанда шавам','Мехоҳам фурӯшам','Ҷои худамро кушоям']}]},
+EN:{w:['Welcome to','Taxi, food, delivery, market and services — all in one app.','Continue'],
+ login:{t:'Sign in',s:'Enter your phone number — we will send a code.',ph:'Phone number',get:'Get code',email:'Sign in with e-mail',guest:'Continue as guest',note:'Sign-in will work once the server is connected (Stage 2).',err:'Enter the 9 digits of your number',or:'or'},
+ qn:['Question ',' of 5'],next:'Next',done:'Done',skip:'Skip',back:'Back',
+ q:[{t:'What do you need most often?',s:'Pick as many as you like.'},
+    {t:'Which cuisine do you love?',s:'We will pick BomazaXrak places.',o:['Traditional Tajik','Fast food','Coffee & desserts','Bakery','Everything']},
+    {t:'Which taxi class?',s:'We will suggest it by default.',o:['Economy — saves money','Comfort — more room','Business — premium']},
+    {t:'Notifications',s:'What should we tell you about?',o:['Orders and offers','Orders only','None']},
+    {t:'Who are you in TAJ APP?',s:'You can change this later.',o:['Just using the app','I want to drive','I want to sell','Open my own place']}]}
+};
+const ob=document.getElementById('ob'),track=document.getElementById('track'),prog=document.getElementById('prog');
+const N=7;track.style.setProperty('--n',N);
+const sel={0:new Set(),1:new Set(),2:new Set(),3:new Set(),4:new Set()};
+const multi=[true,true,false,false,false];
+let phoneVal='',idx=0,curLang='RU';
+const chk='<span class="chk"><svg width="14" height="14" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>';
+const backBtn=(to,o)=>`<button class="back" data-go="${to}"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>${o.back}</span></button>`;
+function panesHTML(l){
+  const o=OB[l],L=o.login;
+  let h=`<section class="pane dyn" aria-labelledby="lt"><div>${backBtn(0,o)}
+    <h1 id="lt" style="margin:4px 0 8px;font-size:30px">${L.t}</h1><p>${L.s}</p>
+    <label class="field"><span class="cc">+992</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="9" placeholder="${L.ph}" aria-label="${L.ph}" value="${phoneVal}"></label>
+    <div class="err" id="perr" role="alert"></div>
+    <button class="start" id="getcode">${L.get}</button>
+    <div class="or"><span>${L.or}</span></div>
+    <button class="ghost" id="emailbtn">${L.email}</button>
+    <button class="ghost" id="guest">${L.guest}</button>
+    <p class="note">${L.note}</p></div></section>`;
+  o.q.forEach((q,i)=>{
+    let opts;
+    if(i===0) opts=`<div class="pick">`+svc.map(([n,d],k)=>`<button class="opt${sel[0].has(k)?' sel':''}" style="--i:${k}" data-q="0" data-k="${k}" aria-pressed="${sel[0].has(k)}"><span class="ico">${icon(d)}</span><span>${n}<span class="desc">${D[l][k]}</span></span>${chk}</button>`).join('')+`</div>`;
+    else opts=`<div class="ans-list">`+q.o.map((t,k)=>`<button class="ans${sel[i].has(k)?' sel':''}" style="--i:${k}" data-q="${i}" data-k="${k}" aria-pressed="${sel[i].has(k)}">${t}${chk}</button>`).join('')+`</div>`;
+    h+=`<section class="pane dyn"><div>${backBtn(i+1,o)}
+      <div class="qn">${o.qn[0]}${i+1}${o.qn[1]}</div>
+      <h1 style="margin:6px 0 8px;font-size:28px">${q.t}</h1><p>${q.s}</p>${opts}</div>
+      <div class="bot"><button class="start" data-next>${i===4?o.done:o.next}</button><button class="skip" data-next>${o.skip}</button></div></section>`;
+  });
+  return h;
+}
+function go(i){
+  idx=i;track.style.transform=`translateX(${-i*100/N}%)`;
+  track.querySelectorAll('.pane').forEach((p,j)=>{p.classList.toggle('on',j===i);p.inert=j!==i});
+  prog.classList.toggle('vis',i>0);prog.firstElementChild.style.width=(i/(N-1)*100)+'%';
+}
+function finish(){ob.classList.add('off');ob.inert=true;ob.setAttribute('aria-hidden','true')}
+function setLang(l){
+  curLang=l;li=langs.indexOf(l);const o=OB[l];
+  document.getElementById('lang').textContent=l;
+  document.documentElement.lang=l==='TJ'?'tg':l.toLowerCase();
+  document.getElementById('wTitle').textContent=o.w[0];document.getElementById('wSub').textContent=o.w[1];document.getElementById('next').textContent=o.w[2];
+  ob.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  track.querySelectorAll('.pane.dyn').forEach(p=>p.remove());
+  track.insertAdjacentHTML('beforeend',panesHTML(l));
+  track.querySelectorAll('.pane').forEach((p,j)=>{p.classList.toggle('on',j===idx);p.inert=j!==idx});
+  renderSvc(l);shopLang=l;renderShops();renderMenu(l);
+}
+ob.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.getElementById('next').onclick=()=>go(1);
+track.addEventListener('input',e=>{if(e.target.id==='phone'){e.target.value=e.target.value.replace(/\D/g,'').slice(0,9);phoneVal=e.target.value;document.getElementById('perr').textContent=''}});
+track.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go!==undefined)return go(+t.dataset.go);
+  if(t.dataset.next!==undefined)return idx>=N-1?finish():go(idx+1);
+  if(t.dataset.q!==undefined){
+    const q=+t.dataset.q,k=+t.dataset.k,S=sel[q];
+    if(multi[q]){S.has(k)?S.delete(k):S.add(k)}else{S.clear();S.add(k)}
+    t.parentElement.querySelectorAll('button').forEach(b=>{const on=sel[q].has(+b.dataset.k);b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
+    return;
+  }
+  if(t.id==='getcode'){
+    if(phoneVal.length!==9){document.getElementById('perr').textContent=OB[curLang].login.err;document.getElementById('phone').focus();return}
+    say(OB[curLang].login.note);return go(2);
+  }
+  if(t.id==='emailbtn'){say(OB[curLang].login.note);return}
+  if(t.id==='guest')return go(2);
+});
+setLang('RU');
+
+/* Android: системная кнопка «Назад» */
+try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+if(A&&A.addListener)A.addListener('backButton',()=>{
+  if(ph.classList.contains('menu'))return menu(false);
+  if(!ob.classList.contains('off')){if(idx>0)return go(idx-1);return A.exitApp()}
+  A.exitApp();
+});}catch(e){}
+</script>
+</body>
+</html>
